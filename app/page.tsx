@@ -61,7 +61,7 @@ export default function Home() {
             <Button
               variant="outline"
               onClick={() => setIsSidebarOpen((prev) => !prev)}
-              className="border-border-default hover:bg-elevated text-copy-primary"
+              className="hover:bg-elevated text-copy-primary"
             >
               {isSidebarOpen ? "Close Sidebar" : "Open Projects Sidebar"}
             </Button>
@@ -87,7 +87,7 @@ export default function Home() {
                   <Button
                     variant="outline"
                     onClick={() => setIsTestDialogOpen(false)}
-                    className="border-border-default hover:bg-elevated text-copy-primary"
+                    className="hover:bg-elevated text-copy-primary"
                   >
                     Cancel
                   </Button>
