@@ -88,4 +88,6 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Session Notes
 
+- Branch model: `dev` is the integration branch (default base for PRs), `main` is the release line. PR #1 landed on `main` before this model existed; `dev` was fast-forwarded to the same commit so both start level.
+
 - Production build (`npm run build`) and lint (`npm run lint`) pass with 0 warnings/errors.

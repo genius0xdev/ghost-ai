@@ -4,6 +4,12 @@
 
 Build this project incrementally using a spec-driven workflow. Context files define what to build, how to build it, and what the current state of progress is. Always implement against these specs — do not infer or invent behavior from scratch.
 
+## Branching
+
+- `dev` is the integration branch and the default base for work. Branch off `dev`, open PRs against `dev`, merge them into `dev`.
+- `main` is the release line. It only moves when a completed chapter is promoted from `dev`, so it never contains work in progress.
+- `dev` is never behind `main`. When promoting, merge `dev` into `main` and leave both at the same commit.
+
 ## Scoping Rules
 
 - Work on one feature unit or subsystem at a time.
