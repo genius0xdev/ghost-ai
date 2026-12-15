@@ -23,7 +23,9 @@ export function EditorNavbar({
   return (
     <header
       className={cn(
-        "flex h-14 w-full items-center justify-between border-b border-border-default bg-surface px-4 text-copy-primary",
+        // Equal 1fr side columns keep the center slot optically centered no
+        // matter how wide the left/right actions become.
+        "grid h-14 w-full grid-cols-[1fr_auto_1fr] items-center border-b border-border-default bg-surface px-4 text-copy-primary",
         className
       )}
     >
@@ -50,7 +52,7 @@ export function EditorNavbar({
       </div>
 
       {/* Right section: Reserved for UserButton & future actions */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 justify-self-end">
         {rightContent}
       </div>
     </header>
