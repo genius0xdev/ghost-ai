@@ -27,20 +27,12 @@ If a change cannot be verified end to end quickly, the scope is too broad — sp
 - If a requirement is ambiguous, resolve it in the relevant context file before implementing.
 - If a requirement is missing, add it as an open question in `progress-tracker.md` before continuing.
 
-## Protected Foundation Components
+## Vendor vs Project Components
 
-Do not modify generated third-party foundation components unless explicitly instructed.
-
-This includes:
-
-- `components/ui/*` (shadcn/ui components)
-- third-party library internals
-
-These should remain default and reusable.
-
-Project-specific styling, layout changes, and feature logic must be implemented in app-level components instead of modifying foundation components.
-
-Only modify these files when a task explicitly requires it.
+- `components/ui/*` is generated shadcn output. Treat it like `node_modules`: never edit it. If it needs to look different, wrap it in `components/kit/`.
+- Once `components/kit/<name>.tsx` exists, only `components/kit/` may import `@/components/ui/<name>`; everything else imports from `@/components/kit/<name>`. This is enforced by `no-restricted-imports` in `eslint.config.mjs`.
+- If a component needs a value that no token provides, add the token to `globals.css` and `ui-context.md` in the same change. Never substitute a raw value (hex, `bg-black/40`, `zinc-*`) for a missing token.
+- If a vendor file must be touched anyway, the edit must be token-only, at most a few lines, and recorded in `progress-tracker.md` under Architecture Decisions with the reason.
 
 ## Keeping Docs In Sync
 
