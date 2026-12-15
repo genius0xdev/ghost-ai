@@ -47,6 +47,9 @@
   --color-state-success: var(--state-success);
   --color-state-warning: var(--state-warning);
 
+  /* Semi-transparent neutrals (alpha lives in the token, like --accent-primary-dim) */
+  --color-scrim: var(--bg-scrim);
+
   /* Shadcn UI tokens mapped to dark theme */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -107,6 +110,11 @@
   --state-success: #34d399;
   --state-warning: #fbbf24;
 
+  /* Semi-transparent scrim for dismissible overlays. Alpha lives in the token,
+     following the --accent-primary-dim precedent, so the utility is used bare:
+     bg-scrim (no /40 modifier). */
+  --bg-scrim: rgba(0, 0, 0, 0.4);
+
   /* Shadcn variables mapped to dark theme tokens (no light theme) */
   --background: var(--bg-base);
   --foreground: var(--text-primary);
@@ -119,13 +127,13 @@
   --secondary: var(--bg-subtle);
   --secondary-foreground: var(--text-secondary);
   --muted: var(--bg-subtle);
-  --muted-foreground: var(--text-muted);
+  --muted-foreground: var(--text-secondary);
   --accent: var(--bg-subtle);
   --accent-foreground: var(--text-primary);
   --destructive: var(--state-error);
   --destructive-foreground: #f0f0f4;
   --border: var(--border-default);
-  --input: var(--border-default);
+  --input: var(--bg-elevated);
   --ring: var(--accent-primary);
   --radius: 0.75rem;
 
@@ -150,5 +158,10 @@
   html {
     @apply font-sans;
     color-scheme: dark;
+  }
+  input,
+  textarea,
+  select {
+    color: var(--foreground);
   }
 }
