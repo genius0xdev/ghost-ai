@@ -44,7 +44,7 @@ export default function Home() {
 
       {/* Editor Canvas Area (not pushed when sidebar opens) */}
       <main className="relative flex flex-1 flex-col items-center justify-center p-6 text-center select-none">
-        <div className="absolute inset-0 bg-[radial-gradient(#2a2a30_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(var(--border-default)_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
 
         <div className="relative z-10 max-w-lg rounded-3xl border border-border-default bg-surface/80 p-8 backdrop-blur-md shadow-2xl">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-elevated border border-border-default mb-4 text-brand">
