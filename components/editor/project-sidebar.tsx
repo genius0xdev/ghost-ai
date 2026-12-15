@@ -19,6 +19,19 @@ export function ProjectSidebar({
   onNewProject,
   className,
 }: ProjectSidebarProps) {
+  // Escape is the keyboard equivalent of the scrim click. The sidebar is a
+  // non-modal panel, so there is no focus trap to borrow from a primitive.
+  React.useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
   return (
     <>
       {/* Backdrop scrim to allow easy dismissal without pushing content */}
@@ -34,7 +47,9 @@ export function ProjectSidebar({
       {/* Floating Project Sidebar shell */}
       <aside
         aria-label="Projects Sidebar"
-        aria-hidden={!isOpen}
+        // `pointer-events-none` only blocks the mouse; `inert` is what keeps
+        // the offscreen panel out of the tab order and the a11y tree.
+        inert={!isOpen}
         className={cn(
           "fixed left-0 top-14 bottom-0 z-40 flex w-80 flex-col border-r border-border-default bg-surface shadow-2xl transition-transform duration-200 ease-in-out",
           isOpen ? "translate-x-0" : "-translate-x-full pointer-events-none",
