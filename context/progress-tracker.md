@@ -12,6 +12,14 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Completed
 
+- **PR #1 review fixes**:
+  - Single class-merge implementation: `lib/utils.ts` re-exports `cn` from the `cn` package (the engine shadcn's `radix-nova` output already imports), and `components/kit/*` import it directly. `clsx` and `tailwind-merge` removed from `package.json`/lockfile — two engines had disagreeing notions of which vendor class a wrapper overrides.
+  - `--input` restored to `var(--border-default)`. Shadcn consumes `--input` as a border color (`border-input`, `dark:border-input` on outline buttons) and at 30% as a field fill (`dark:bg-input/30`), so mapping it to `--bg-elevated` had made field and outline-button borders nearly invisible.
+  - Mock canvas dot grid uses `var(--border-default)` instead of a hardcoded `#2a2a30`.
+  - Closed `ProjectSidebar` uses `inert` rather than `aria-hidden` alone, so offscreen controls leave the tab order, and `Escape` now closes the sidebar alongside the scrim click.
+  - `EditorNavbar` uses equal `1fr` grid columns so the center slot stays centered once `03-auth` adds `UserButton` on the right.
+  - Sidebar empty-state icons resized to `h-8 w-8` per `ui-context.md` (inside `h-14 w-14` tiles).
+
 - **02-editor-chrome tab focus & active state enhancement**:
   - Moved canonical `TabsTrigger` styling into the project wrapper `components/kit/tabs.tsx` (focus/active/hover classes live there once, no per-callsite duplication).
   - Restored `components/ui/tabs.tsx` to pristine shadcn output; the wrapper's `dark:`-prefixed overrides neutralize its `dark:text-muted-foreground` / `dark:data-active:bg-input/30` defaults under the app's always-dark `<html class="dark">`.
@@ -68,6 +76,10 @@ Update this file whenever the current phase, active feature, or implementation s
 - None at this stage.
 
 ## Architecture Decisions
+
+- One class-merge engine: the `cn` package. Vendor wrappers depend on merge output ordering to override vendor classes, so a second engine (`clsx` + `tailwind-merge`) could silently stop applying an override.
+- `--input` stays a border color (`var(--border-default)`) rather than a surface color. A solid `#18181c` field fill, if wanted, belongs in `components/kit/input.tsx` rather than in the token alias.
+- Offscreen chrome panels are hidden with `inert`; `aria-hidden` + `pointer-events-none` alone leaves focusable controls reachable by keyboard.
 
 - `ProjectSidebar` is positioned as a fixed floating overlay with a dismissible scrim rather than altering main canvas layout, upholding the UI invariant that opening chrome panels does not distort canvas positioning.
 - Introduced `components/kit/*` as the project wrapper layer: `components/ui/*` stays pristine vendor output, wrappers hold the canonical class strings, and `no-restricted-imports` in `eslint.config.mjs` blocks app code from importing the wrapped `ui` primitives directly.
