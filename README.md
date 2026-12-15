@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ghost AI
 
-## Getting Started
+A real-time collaborative system design workspace. Describe a system in plain English, let an AI agent map it onto a shared canvas, refine the architecture with collaborators, and generate a technical spec from the resulting graph.
 
-First, run the development server:
+## Stack
+
+Next.js 16 (App Router) + TypeScript, Tailwind CSS v4 with shadcn/ui primitives. Clerk, Prisma/PostgreSQL, Liveblocks + React Flow, Trigger.dev, and Vercel Blob are introduced in later chapters — see `context/architecture-context.md`.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path              | Purpose                                                     |
+| ----------------- | ----------------------------------------------------------- |
+| `app/`            | Routes, layout, global theme tokens (`globals.css`)          |
+| `components/ui/`  | Pristine shadcn vendor output — never edited                 |
+| `components/kit/` | Project wrappers that own the design spec                    |
+| `components/editor/` | Editor chrome: navbar, project sidebar                    |
+| `lib/`            | Shared infrastructure and utilities                          |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Documentation
 
-## Learn More
+`context/` is the source of truth for how this project is built and why:
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `project-overview.md` — product definition, goals, scope
+- `architecture-context.md` — stack, boundaries, storage model
+- `ui-context.md` — theme, tokens, canvas design, component layers
+- `code-standards.md` — implementation conventions
+- `ai-workflow-rules.md` — delivery workflow and scope rules
+- `progress-tracker.md` — current phase, decisions, and next steps
