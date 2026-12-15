@@ -89,8 +89,8 @@ export function ProjectSidebar({
               value="my-projects"
               className="flex flex-1 flex-col items-center justify-center p-6 text-center"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-elevated border border-border-default mb-3">
-                <FolderKanban className="h-6 w-6 text-copy-muted" />
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-elevated border border-border-default mb-3">
+                <FolderKanban className="h-8 w-8 text-copy-muted" />
               </div>
               <p className="font-heading text-sm font-medium text-copy-primary">
                 No projects yet
@@ -105,8 +105,8 @@ export function ProjectSidebar({
               value="shared"
               className="flex flex-1 flex-col items-center justify-center p-6 text-center"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-elevated border border-border-default mb-3">
-                <Users className="h-6 w-6 text-copy-muted" />
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-elevated border border-border-default mb-3">
+                <Users className="h-8 w-8 text-copy-muted" />
               </div>
               <p className="font-heading text-sm font-medium text-copy-primary">
                 No shared projects
