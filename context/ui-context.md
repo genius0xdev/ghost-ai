@@ -25,6 +25,7 @@ All colors are defined as CSS custom properties in `globals.css` and mapped to T
 | Error            | `--state-error`        | `#ff4d4f`                 |
 | Success          | `--state-success`      | `#34d399`                 |
 | Warning          | `--state-warning`      | `#fbbf24`                 |
+| Scrim (overlay)  | `--bg-scrim`           | `rgba(0, 0, 0, 0.4)`      |
 
 Tailwind utility names map to these variables. Use `bg-base`, `bg-surface`, `text-copy-primary`, `text-copy-muted`, `border-surface-border`, `text-brand`, `bg-accent-dim`, etc.
 
@@ -91,13 +92,19 @@ React Flow `<Background>` component. Canvas sits on the base background color.
 
 ## Component Library
 
-shadcn/ui on top of Tailwind. No custom design system. Components live in `components/ui/`. Use the `shadcn` CLI to add new components rather than writing them from scratch.
+shadcn/ui on top of Tailwind. No custom design system. Vendor primitives live in `components/ui/`. Use the `shadcn` CLI to add new components rather than writing them from scratch.
+
+### Component layers
+
+- `components/ui/*` is vendor output from shadcn and is never edited.
+- `components/kit/*` is the project wrapper layer: whenever a vendor component needs styling or defaults that differ from shadcn's output, wrap it in `components/kit/<name>.tsx` and import from `@/components/kit/<name>` everywhere else.
+- `components/editor/*` and `app/*` compose from `kit/`; wrapped primitives (`dialog`, `tabs`) are never imported from `ui/` directly.
 
 ## Layout Patterns
 
 - Editor workspace: full-viewport layout — floating sidebar overlay on the left, center canvas, slide-over AI sidebar on the right.
 - Sidebars: floating overlay with dark semi-transparent background and subtle border.
-- Modals and dialogs: centered overlay, `rounded-3xl`, dark background with backdrop blur.
+- Modals and dialogs: centered panel, `rounded-3xl`, dark elevated background (`bg-popover/80`) with `backdrop-blur-sm`; the backdrop scrim stays at the default subtle dim.
 - Navbar: top bar with dark background and bottom border.
 
 ## Icons
