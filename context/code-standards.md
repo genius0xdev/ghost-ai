@@ -28,6 +28,8 @@
 - Maintain the border radius scale: `rounded-xl` for small elements, `rounded-2xl` for cards, `rounded-3xl` for modals.
 - Never substitute a raw value for a missing token; add the token first.
 - Vendor components are styled through `components/kit/*`, never edited.
+- `cn()` comes from the `cn` package — imported directly in `components/ui/*` and `components/kit/*`, and re-exported by `lib/utils.ts` for everything else. Do not reintroduce `clsx` or `tailwind-merge`; two merge engines can disagree about which vendor class a wrapper is overriding.
+- Closed overlay panels use `inert`, not just `aria-hidden` + `pointer-events-none`, so offscreen controls stay out of the tab order.
 
 ## API Routes
 
