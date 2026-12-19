@@ -4,11 +4,11 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Editor Chrome & Base Shell (02-editor-chrome) — Completed
+- Authentication & Route Protection (03-auth) — In Progress
 
 ## Current Goal
 
-- Ready for 03-auth (Clerk authentication, proxy route protection, and user button).
+- Implement 03-auth (ClerkProvider with dark CSS variable overrides, root `proxy.ts`, responsive sign-in/sign-up pages, `/` and `/editor` routing, and `UserButton` in `EditorNavbar`).
 
 ## Completed
 
@@ -65,7 +65,7 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## In Progress
 
-- None (ready for next unit).
+- `03-auth`: Clerk integration, `proxy.ts` at root, public/protected routes, `/` and `/editor` redirects, and `UserButton` in `EditorNavbar`.
 
 ## Next Up
 
@@ -91,3 +91,6 @@ Update this file whenever the current phase, active feature, or implementation s
 - Branch model: `dev` is the integration branch (default base for PRs), `main` is the release line. PR #1 landed on `main` before this model existed; `dev` was fast-forwarded to the same commit so both start level.
 
 - Production build (`npm run build`) and lint (`npm run lint`) pass with 0 warnings/errors.
+- Clerk setup: SDK and UI packages are installed. Clerk CLI is linked to the
+  selected Ghost AI application, and `clerk doctor` verified its development
+  keys in `.env.local`. `03-auth` has not started.
