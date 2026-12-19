@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { UserButton } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -51,9 +52,10 @@ export function EditorNavbar({
         {centerContent}
       </div>
 
-      {/* Right section: Reserved for UserButton & future actions */}
+      {/* Right section: Future actions & Clerk UserButton */}
       <div className="flex items-center gap-2 justify-self-end">
         {rightContent}
+        <UserButton />
       </div>
     </header>
   );

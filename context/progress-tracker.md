@@ -4,13 +4,23 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Editor Chrome & Base Shell (02-editor-chrome) — Completed
+- Authentication & Route Protection (03-auth) — Completed
 
 ## Current Goal
 
-- Ready for 03-auth (Clerk authentication, proxy route protection, and user button).
+- Ready for 04-project-dialogs (project creation, rename, and delete dialogs + empty `/editor` prompt).
 
 ## Completed
+
+- **03-auth**:
+  - Installed `@clerk/nextjs` and `@clerk/ui` cleanly on top of the `cn`-only dependency tree; verified Clerk link and development keys via `clerk doctor`.
+  - Disabled Clerk Organizations on the Ghost AI development instance (`clerk disable orgs`) so sign-in and sign-up land directly on `/editor` using personal user accounts matching Ghost AI's `userId`-owned project architecture.
+  - Wrapped `app/layout.tsx` with `ClerkProvider` using `@clerk/ui/themes` `dark` and CSS custom property overrides in `lib/clerk-appearance.ts` (zero hardcoded colors), defaulting fallback sign-in/sign-up redirects to `/editor` and sign-out redirect to `NEXT_PUBLIC_CLERK_SIGN_IN_URL` (`/sign-in`).
+  - Added root `proxy.ts` (Next.js 16 proxy convention, without deprecated `createRouteMatcher`) using `lib/auth-routes.ts` to allow `/`, configured auth paths (`/sign-in`, `/sign-up`, and nested Clerk flows), and static/framework assets while protecting all other app and API routes by default.
+  - Built minimal dark two-panel responsive auth pages at `app/sign-in/[[...sign-in]]/page.tsx` and `app/sign-up/[[...sign-up]]/page.tsx` using `components/auth/auth-shell.tsx` (compact brand + tagline + text feature list on `lg:`, form-only on small viewports, wrapped in `<Suspense>` for `cacheComponents: true`).
+  - Updated `/` (`app/page.tsx`) to redirect authenticated users to `/editor` and unauthenticated users to `/sign-in`.
+  - Moved the editor chrome shell into `components/editor/editor-shell.tsx`, protected `/editor` on the server (`app/editor/page.tsx` with `await auth.protect()` and `app/editor/loading.tsx`), and mounted Clerk's default `UserButton` in `EditorNavbar`'s right section (`components/editor/editor-navbar.tsx`).
+  - Verified `npm run lint`, `npm run build`, HTTP route protection, and end-to-end Playwright browser flows (`/` redirects, `/editor` protection + return URL preservation, responsive two-panel vs form-only auth layouts, profile modal, and sign-out to `/sign-in`).
 
 - **PR #1 review fixes**:
   - Single class-merge implementation: `lib/utils.ts` re-exports `cn` from the `cn` package (the engine shadcn's `radix-nova` output already imports), and `components/kit/*` import it directly. `clsx` and `tailwind-merge` removed from `package.json`/lockfile — two engines had disagreeing notions of which vendor class a wrapper overrides.
@@ -69,7 +79,7 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Next Up
 
-- `03-auth`: Clerk integration, `proxy.ts` at root, public routes, redirect logic, and `UserButton` in editor navbar.
+- `04-project-dialogs`: Project creation, rename, and delete dialogs plus empty `/editor` workspace prompt.
 
 ## Open Questions
 
@@ -77,6 +87,9 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Architecture Decisions
 
+- Route protection uses Next.js 16 root `proxy.ts` with a small explicit pathname matcher (`lib/auth-routes.ts`) honoring `NEXT_PUBLIC_CLERK_SIGN_IN_URL` and `NEXT_PUBLIC_CLERK_SIGN_UP_URL` instead of Clerk's deprecated `createRouteMatcher`.
+- With `cacheComponents: true` enabled in `next.config.ts`, runtime session reads (`await auth()`, `await auth.protect()`) and catch-all Clerk `<SignIn />` / `<SignUp />` components sit behind `<Suspense>` or route `loading.tsx` boundaries so static shells prerender cleanly.
+- Clerk Organizations are disabled on the Ghost AI development instance because project ownership and sharing in Ghost AI are keyed directly to Clerk `userId` and collaborator emails rather than Clerk Organizations.
 - One class-merge engine: the `cn` package. Vendor wrappers depend on merge output ordering to override vendor classes, so a second engine (`clsx` + `tailwind-merge`) could silently stop applying an override.
 - `--input` stays a border color (`var(--border-default)`) rather than a surface color. A solid `#18181c` field fill, if wanted, belongs in `components/kit/input.tsx` rather than in the token alias.
 - Offscreen chrome panels are hidden with `inert`; `aria-hidden` + `pointer-events-none` alone leaves focusable controls reachable by keyboard.
@@ -91,3 +104,4 @@ Update this file whenever the current phase, active feature, or implementation s
 - Branch model: `dev` is the integration branch (default base for PRs), `main` is the release line. PR #1 landed on `main` before this model existed; `dev` was fast-forwarded to the same commit so both start level.
 
 - Production build (`npm run build`) and lint (`npm run lint`) pass with 0 warnings/errors.
+- Clerk setup & `03-auth`: `@clerk/nextjs` and `@clerk/ui` are installed, Clerk CLI is linked to Ghost AI (`development`), `clerk doctor` verified `.env.local`, Organizations were disabled on the dev instance, and `03-auth` passed lint, production build, and browser verification on `feature/03-auth`.
