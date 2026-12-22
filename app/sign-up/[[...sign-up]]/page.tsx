@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SignUp } from "@clerk/nextjs";
 import { AuthShell } from "@/components/auth/auth-shell";
+import { clerkAuthAppearance } from "@/lib/clerk-appearance";
 
 export const metadata: Metadata = {
   title: "Sign up — Ghost AI",
@@ -22,7 +23,7 @@ export default function SignUpPage() {
   return (
     <AuthShell>
       <Suspense fallback={<AuthFormSkeleton />}>
-        <SignUp />
+        <SignUp appearance={clerkAuthAppearance} />
       </Suspense>
     </AuthShell>
   );
