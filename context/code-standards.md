@@ -26,6 +26,7 @@
 - Use CSS custom property tokens defined in `globals.css` — no raw Tailwind color classes like `zinc-*` or hardcoded hex values.
 - Reference tokens through their Tailwind utility names: `bg-base`, `text-copy-primary`, `border-surface-border`, `text-brand`, etc.
 - Maintain the border radius scale: `rounded-xl` for small elements, `rounded-2xl` for cards, `rounded-3xl` for modals.
+- Spacing follows the harmonic 4px scale in `ui-context.md`: use flex/grid `gap-*` instead of `space-y-*` / `space-x-*`, and reserve fractional `.5` utilities for optical icon nudges (`mt-0.5`).
 - Never substitute a raw value for a missing token; add the token first.
 - Vendor components are styled through `components/kit/*`, never edited.
 - `cn()` comes from the `cn` package — imported directly in `components/ui/*` and `components/kit/*`, and re-exported by `lib/utils.ts` for everything else. Do not reintroduce `clsx` or `tailwind-merge`; two merge engines can disagree about which vendor class a wrapper is overriding.
