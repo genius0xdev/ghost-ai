@@ -13,7 +13,7 @@ function AuthFormSkeleton() {
       role="status"
       aria-busy="true"
       aria-label="Loading sign-in form"
-      className="h-96 w-full max-w-sm rounded-2xl border border-border-default bg-surface animate-pulse"
+      className="h-96 w-full max-w-[26rem] rounded-2xl border border-border-default bg-surface animate-pulse"
     />
   );
 }

@@ -19,8 +19,8 @@ export function AuthShell({ children }: AuthShellProps) {
         aria-label="Ghost AI overview"
         className="hidden lg:flex lg:flex-col lg:justify-center lg:border-r lg:border-border-default lg:bg-surface lg:px-12 xl:px-16"
       >
-        <div className="mx-auto w-full max-w-md space-y-6">
-          <div className="inline-flex items-center gap-2.5">
+        <div className="mx-auto flex w-full max-w-md flex-col gap-8">
+          <div className="inline-flex items-center gap-3">
             <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-border-default bg-elevated text-brand">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
             </span>
@@ -29,7 +29,7 @@ export function AuthShell({ children }: AuthShellProps) {
             </span>
           </div>
 
-          <div className="space-y-2">
+          <div className="flex flex-col gap-3">
             <p className="font-heading text-xl font-semibold tracking-tight text-copy-primary">
               Collaborative system design, from prompt to technical spec.
             </p>
@@ -39,9 +39,9 @@ export function AuthShell({ children }: AuthShellProps) {
             </p>
           </div>
 
-          <ul className="space-y-2.5 border-t border-border-default pt-6 text-sm text-copy-secondary">
+          <ul className="flex flex-col gap-4 border-t border-border-default pt-6 text-sm text-copy-secondary">
             {WORKSPACE_FEATURES.map((feature) => (
-              <li key={feature} className="flex items-start gap-2.5">
+              <li key={feature} className="flex items-start gap-3">
                 <Check
                   className="mt-0.5 h-4 w-4 shrink-0 text-brand"
                   aria-hidden="true"
@@ -53,7 +53,7 @@ export function AuthShell({ children }: AuthShellProps) {
         </div>
       </aside>
 
-      <main className="flex min-h-dvh items-center justify-center bg-base px-4 py-8 sm:px-6 lg:px-8">
+      <main className="flex min-h-dvh items-center justify-center bg-base px-4 py-12 sm:px-6 lg:px-12">
         {children}
       </main>
     </div>
