@@ -48,6 +48,37 @@ Radius increases with surface depth — smaller for inner elements, larger for o
 | Cards / panels    | `rounded-2xl` |
 | Modal / overlay   | `rounded-3xl` |
 
+## Spacing
+
+Spacing sits on a 4px (`0.25rem`) grid restricted to a harmonic subset (`~1.33×–2×` steps), so layouts stay airy without fractional utilities or ad-hoc values.
+
+| Step      | Tailwind | Value | Ratio | Role                                              |
+| --------- | -------- | ----- | ----- | ------------------------------------------------- |
+| Micro     | `1`      | 4px   | —     | Optical icon nudge (`mt-0.5`), hairline insets    |
+| Tight     | `2`      | 8px   | 2.0×  | Label ↔ input, icon ↔ text inside a control       |
+| Compact   | `3`      | 12px  | 1.5×  | Sibling controls, compact chrome inset            |
+| Base      | `4`      | 16px  | 1.33× | Navbar horizontal inset, form field stacks        |
+| Comfort   | `6`      | 24px  | 1.5×  | Dialog inset, section separation                  |
+| Spacious  | `8`      | 32px  | 1.33× | Auth / standalone surface inset, section stack    |
+| Macro     | `12`     | 48px  | 1.5×  | Split-pane container inset (`lg:`)                |
+| Macro L   | `16`     | 64px  | 1.33× | Wide split-pane container inset (`xl:`)           |
+
+Rules:
+
+- Prefer flex/grid `gap-*` over `space-y-*` / `space-x-*` margin utilities.
+- Stay on these steps; avoid other fractional `.5` spacing utilities except `mt-0.5` for optical icon alignment.
+- Proximity hierarchy: label ↔ field (`8px`) < sibling fields (`16px`) < section ↔ section (`24px`) < container padding (`24–32px`). Outer padding is never smaller than the largest internal gap, and each level is at least `1.5×` its child.
+- Wrapped multi-line list items get `16px` (`gap-4`) between items so line wraps never read as item breaks.
+
+### Control Density Tiers
+
+| Tier        | Where                                   | Control height         | Horizontal padding | Gaps              |
+| ----------- | --------------------------------------- | ---------------------- | ------------------ | ----------------- |
+| Dense       | Editor navbar, sidebars, canvas chrome  | `h-8` / `h-9` (32–36px) | `px-3` (12px)     | `gap-2` / `gap-3` |
+| Comfortable | Auth pages, project dialogs             | `h-10` (40px)          | `px-3` (12px)     | `gap-4` / `gap-6` |
+
+Clerk's built-in auth components render their own internals; align them to this scale through `lib/clerk-appearance.ts` (`spacing` variables and element styles) rather than overriding vendor markup.
+
 ## Canvas
 
 ### Node Color Palette
