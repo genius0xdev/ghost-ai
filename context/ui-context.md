@@ -77,7 +77,7 @@ Rules:
 | Dense       | Editor navbar, sidebars, canvas chrome  | `h-8` / `h-9` (32–36px) | `px-3` (12px)     | `gap-2` / `gap-3` |
 | Comfortable | Auth pages, project dialogs             | `h-10` (40px)          | `px-3` (12px)     | `gap-4` / `gap-6` |
 
-Clerk's built-in auth components render their own internals; align them to this scale through `lib/clerk-appearance.ts` (`spacing` variables and element styles) rather than overriding vendor markup.
+Clerk's built-in auth components render their own internals; align them to this scale through `lib/clerk-appearance.ts` (`clerkAuthAppearance`, scoped to `<SignIn />` / `<SignUp />` with `fontSize` variables and element styles) rather than overriding vendor markup or raising Clerk's `spacing` variable (which also scales card padding/width). Keep global `clerkAppearance` untouched so profile flows use Clerk defaults.
 
 ## Canvas
 

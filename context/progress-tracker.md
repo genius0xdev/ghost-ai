@@ -12,6 +12,12 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Completed
 
+- **Spacing system & auth form spacing**:
+  - Defined the harmonic 4px spacing scale and two control density tiers (dense editor chrome vs comfortable auth/dialog controls) in `context/ui-context.md` and `context/code-standards.md`.
+  - Converted `components/auth/auth-shell.tsx` to the flex/grid `gap-*` rhythm and aligned both auth form skeletons to `max-w-[26rem]`.
+  - Added `clerkAuthAppearance` in `lib/clerk-appearance.ts`, scoped to `<SignIn />` and `<SignUp />`: unified 416px card surface with 32px padding and 24px section gaps, 40px controls with `px-3` comfortable padding, explicit `--border-default` borders, and `--accent-primary` focus states. Global `clerkAppearance` remains untouched for Clerk profile flows.
+  - Verified `/sign-in` and `/sign-up` on desktop and 375px mobile, plus `/editor` UserButton, profile modal, and sign-out redirect; `npm run lint` and `npm run build` pass.
+
 - **03-auth**:
   - Installed `@clerk/nextjs` and `@clerk/ui` cleanly on top of the `cn`-only dependency tree; verified Clerk link and development keys via `clerk doctor`.
   - Disabled Clerk Organizations on the Ghost AI development instance (`clerk disable orgs`) so sign-in and sign-up land directly on `/editor` using personal user accounts matching Ghost AI's `userId`-owned project architecture.
@@ -93,6 +99,7 @@ Update this file whenever the current phase, active feature, or implementation s
 - One class-merge engine: the `cn` package. Vendor wrappers depend on merge output ordering to override vendor classes, so a second engine (`clsx` + `tailwind-merge`) could silently stop applying an override.
 - `--input` stays a border color (`var(--border-default)`) rather than a surface color. A solid `#18181c` field fill, if wanted, belongs in `components/kit/input.tsx` rather than in the token alias.
 - Offscreen chrome panels are hidden with `inert`; `aria-hidden` + `pointer-events-none` alone leaves focusable controls reachable by keyboard.
+- Clerk auth-page spacing uses a dedicated `clerkAuthAppearance` passed only to `<SignIn />` / `<SignUp />`; global `clerkAppearance` stays untouched so `UserButton` and the user profile retain Clerk's theme defaults. Clerk's `variables.spacing` is not raised directly because it scales card padding and width while shrinking controls; auth controls are sized through element overrides on the documented spacing/density scale.
 
 - `ProjectSidebar` is positioned as a fixed floating overlay with a dismissible scrim rather than altering main canvas layout, upholding the UI invariant that opening chrome panels does not distort canvas positioning.
 - Introduced `components/kit/*` as the project wrapper layer: `components/ui/*` stays pristine vendor output, wrappers hold the canonical class strings, and `no-restricted-imports` in `eslint.config.mjs` blocks app code from importing the wrapped `ui` primitives directly.
