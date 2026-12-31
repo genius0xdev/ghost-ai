@@ -22,3 +22,8 @@ Read the following files in order before implementing or making any architectura
 Update `context/progress-tracker.md` after each meaningful implementation change.
 
 If implementation changes the architecture, scope, or standards documented in the context files, update the relevant file before continuing.
+
+## Plan Files
+
+- Implementation plans and task lists live in `tasks/plan.md` and `tasks/todo.md`.
+- Delete `tasks/plan.md` and `tasks/todo.md` once all tasks in them are complete and verified.
