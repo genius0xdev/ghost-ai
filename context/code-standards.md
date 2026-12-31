@@ -32,6 +32,17 @@
 - `cn()` comes from the `cn` package — imported directly in `components/ui/*` and `components/kit/*`, and re-exported by `lib/utils.ts` for everything else. Do not reintroduce `clsx` or `tailwind-merge`; two merge engines can disagree about which vendor class a wrapper is overriding.
 - Closed overlay panels use `inert`, not just `aria-hidden` + `pointer-events-none`, so offscreen controls stay out of the tab order.
 
+## Testing
+
+- **Stack**: Vitest (`jsdom`) with React Testing Library for unit/component tests; Playwright (Chromium only) for E2E; GitHub Actions runs lint, build, unit, and E2E on PRs/pushes.
+- **Locations and naming**: colocate unit tests as `lib/**/*.test.ts` and component tests as `components/**/*.test.tsx`; E2E specs live in `e2e/**/*.spec.ts`. Test only synchronous client components in Vitest.
+- **Commands**: `npm run test` (CI-safe), `npm run test:watch`, `npm run test:coverage`, and `npm run test:e2e`.
+- **Behavior over implementation**: assert observable behavior and contracts with accessible queries (`getByRole`, `getByLabelText`), not class strings or internal call sequences. Keep tests independent and deterministic; no real network calls in unit tests.
+- **Mocking**: mock only at module boundaries (`@clerk/nextjs`, `next/navigation` where imported). Never add test-only branches to app code or modify `components/ui/**` for tests.
+- **E2E-only concerns**: async Server Components, `proxy.ts` route protection, and full-page auth redirects are verified in Playwright, not Vitest. Authenticated E2E flows are out of scope for now.
+- **Clerk env requirement**: E2E runs a production build/start and needs `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` at build and runtime. Next loads `.env.local` locally; CI reads repository secrets. Never commit secrets or `.env.local`.
+- **Coverage**: available via `npm run test:coverage`; no minimum coverage percentage is enforced.
+
 ## API Routes
 
 - Validate and parse request input before any logic runs.

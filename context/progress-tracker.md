@@ -4,6 +4,7 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
+- Testing Setup (30) — Completed
 - Authentication & Route Protection (03-auth) — Completed
 
 ## Current Goal
@@ -11,6 +12,14 @@ Update this file whenever the current phase, active feature, or implementation s
 - Ready for 04-project-dialogs (project creation, rename, and delete dialogs + empty `/editor` prompt).
 
 ## Completed
+
+- **30-testing-setup**:
+  - Added Vitest (`jsdom`) + React Testing Library config (`vitest.config.mts`, `vitest.setup.ts`) and npm scripts (`test`, `test:watch`, `test:e2e`, `test:coverage`).
+  - Backfilled 23 unit/component tests across `lib/auth-routes.test.ts`, `components/editor/editor-navbar.test.tsx`, `components/editor/project-sidebar.test.tsx`, and `components/auth/auth-shell.test.tsx`.
+  - Added Playwright (Chromium) config (`playwright.config.ts`) and unauthenticated auth smoke tests (`e2e/auth.spec.ts`) covering `/` → `/sign-in` and `/editor` → `/sign-in` with return-URL preservation.
+  - Added `.github/workflows/ci.yml` with lint+build, unit, and E2E jobs on PRs to `dev`/`main` and pushes to `dev`, Node 20 with npm cache, Clerk secret wiring, and Playwright report upload on failure. Configured the Clerk development-instance keys as GitHub repository secrets.
+  - Updated `.gitignore` for test artifacts, documented Testing conventions in `context/code-standards.md`, and added the plan-file cleanup rule to `AGENTS.md`.
+  - Verified `npm run lint`, `npm run test` (23 tests), `npm run test:coverage`, `npm run build`, and `npm run test:e2e` (2 tests).
 
 - **Spacing system & auth form spacing**:
   - Defined the harmonic 4px spacing scale and two control density tiers (dense editor chrome vs comfortable auth/dialog controls) in `context/ui-context.md` and `context/code-standards.md`.
@@ -101,6 +110,8 @@ Update this file whenever the current phase, active feature, or implementation s
 - Offscreen chrome panels are hidden with `inert`; `aria-hidden` + `pointer-events-none` alone leaves focusable controls reachable by keyboard.
 - Clerk auth-page spacing uses a dedicated `clerkAuthAppearance` passed only to `<SignIn />` / `<SignUp />`; global `clerkAppearance` stays untouched so `UserButton` and the user profile retain Clerk's theme defaults. Clerk's `variables.spacing` is not raised directly because it scales card padding and width while shrinking controls; auth controls are sized through element overrides on the documented spacing/density scale.
 
+- Testing setup (`context/feature-specs/30-testing-setup.md`, decision `docs/decisions/0001-implement-testing-setup-before-features.md`) was implemented before `04-project-dialogs`; the `30-` prefix is a filename ordering artifact, not an implementation order. Temporary plan files live in `tasks/` and are deleted once their tasks are complete.
+
 - `ProjectSidebar` is positioned as a fixed floating overlay with a dismissible scrim rather than altering main canvas layout, upholding the UI invariant that opening chrome panels does not distort canvas positioning.
 - Introduced `components/kit/*` as the project wrapper layer: `components/ui/*` stays pristine vendor output, wrappers hold the canonical class strings, and `no-restricted-imports` in `eslint.config.mjs` blocks app code from importing the wrapped `ui` primitives directly.
 - Resolved the ambiguity in `ui-context.md` modal guidance as **panel-only**: `rounded-3xl` + translucent `bg-popover/80` + `backdrop-blur-sm` apply to the dialog panel; the backdrop keeps shadcn's default subtle dim (zero vendor edits).
@@ -112,3 +123,4 @@ Update this file whenever the current phase, active feature, or implementation s
 
 - Production build (`npm run build`) and lint (`npm run lint`) pass with 0 warnings/errors.
 - Clerk setup & `03-auth`: `@clerk/nextjs` and `@clerk/ui` are installed, Clerk CLI is linked to Ghost AI (`development`), `clerk doctor` verified `.env.local`, Organizations were disabled on the dev instance, and `03-auth` passed lint, production build, and browser verification on `feature/03-auth`.
+- Testing setup & `30-testing-setup`: Vitest + RTL unit/component tests and Playwright Chromium auth smoke tests pass locally; `npm run lint`, `npm run test`, `npm run test:coverage`, `npm run build`, and `npm run test:e2e` verified on `feature/30-testing-setup`. `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` are configured as GitHub repository secrets.
